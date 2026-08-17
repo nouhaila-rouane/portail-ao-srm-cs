@@ -1,0 +1,43 @@
+# docker-compose.yml
+# Decrit les 3 "boites" (conteneurs) necessaires au projet :
+# - web       : le site PHP (equivalent d'Apache dans XAMPP)
+# - db        : la base de donnees MySQL (equivalent de MySQL dans XAMPP)
+# - phpmyadmin: l'interface de gestion de la base (equivalent de phpMyAdmin dans XAMPP)
+
+services:
+
+  web:
+    build: .
+    container_name: portail_ao_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./portail-ao-lydec:/var/www/html
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+
+  db:
+    image: mysql:8.0
+    container_name: portail_ao_db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: portail_ao
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: portail_ao_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+
+volumes:
+  db_data:

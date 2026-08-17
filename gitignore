@@ -1,0 +1,13 @@
+# .gitignore
+# Liste des fichiers/dossiers que Git ne doit JAMAIS envoyer sur GitHub
+# (fichiers sensibles ou inutiles a partager publiquement)
+
+# Fichier contenant les vrais identifiants email (mot de passe Gmail)
+portail-ao-lydec/mail.php
+
+# Dossier des fichiers PDF uploades (peut contenir des documents de test)
+portail-ao-lydec/uploads/
+
+# Fichiers systeme Windows/Mac
+.DS_Store
+Thumbs.db

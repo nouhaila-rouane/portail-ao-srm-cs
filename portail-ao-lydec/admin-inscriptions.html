@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valider les inscriptions — Espace Administrateur SRM-CS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/style.css" rel="stylesheet">
+<style>
+  .admin-shell{ display:flex; min-height:100vh; }
+  .admin-sidebar{
+    width:230px; background:var(--primary); color:#fff; flex-shrink:0;
+    padding:1.5rem 1rem;
+  }
+  .admin-sidebar a{
+    display:flex; align-items:center; gap:0.6rem;
+    color:#cddbe8; text-decoration:none; padding:0.6rem 0.8rem;
+    border-radius:8px; font-size:0.92rem; margin-bottom:0.2rem;
+  }
+  .admin-sidebar a.active, .admin-sidebar a:hover{ background:rgba(255,255,255,0.12); color:#fff; }
+  .admin-main{ flex:1; background:var(--bg); }
+  .admin-toggle-btn{
+    display:none; background:none; border:1px solid rgba(255,255,255,0.3);
+    color:#fff; font-size:0.9rem; border-radius:8px; padding:0.4rem 0.8rem; margin-bottom:1rem;
+  }
+  @media (max-width: 767.98px){
+    .admin-shell{ flex-direction:column; }
+    .admin-sidebar{ width:100%; padding:1rem; }
+    .admin-sidebar nav{ display:none !important; }
+    .admin-toggle-btn{ display:inline-block; }
+  }
+  .badge-attente{
+    background:rgba(212,142,15,0.12); color:#8a5a0a;
+    font-weight:600; padding:0.35em 0.7em; border-radius:20px; font-size:0.78rem;
+  }
+  .badge-valide{
+    background:rgba(83,187,90,0.12); color:var(--accent-dark);
+    font-weight:600; padding:0.35em 0.7em; border-radius:20px; font-size:0.78rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <!-- ===== SIDEBAR ADMIN (identique aux autres pages admin) ===== -->
+  <aside class="admin-sidebar">
+    <div class="d-flex align-items-center gap-2 mb-4">
+      <span style="background:#fff; border-radius:8px; padding:4px 6px; display:inline-flex;"><img src="assets/logo-srm.png" alt="SRM SRM-CS" style="height:52px;"></span>
+      <div>
+        <div class="fw-bold">SRM-CS</div>
+        <div class="small" style="color:#a9c0d6;">Espace Admin</div>
+      </div>
+    </div>
+    <button class="admin-toggle-btn" onclick="var n=document.getElementById('adminNav'); var cur=getComputedStyle(n).display; n.style.setProperty('display', cur==='none' ? 'flex' : 'none', 'important');">
+      <i class="bi bi-list"></i> Menu
+    </button>
+    <nav class="d-flex flex-column" id="adminNav">
+      <a href="admin-creer-ao.html"><i class="bi bi-plus-circle"></i> Créer un AO</a>
+      <a href="admin-inscriptions.html" class="active"><i class="bi bi-person-check"></i> Valider inscriptions</a>
+      <a href="admin-telechargements.html"><i class="bi bi-list-check"></i> Liste des téléchargements</a>
+      <a href="admin-resultats.html"><i class="bi bi-trophy"></i> Publier résultats</a>
+      <a href="admin-liste-ao.html"><i class="bi bi-folder2-open"></i> Gérer les AO</a>
+      <a href="admin-comptes.html"><i class="bi bi-people"></i> Gérer les administrateurs</a>
+    </nav>
+    <hr style="border-color:rgba(255,255,255,0.15);">
+    <a href="index.html"><i class="bi bi-box-arrow-left"></i> Déconnexion</a>
+  </aside>
+
+  <!-- ===== CONTENU ===== -->
+  <main class="admin-main">
+    <div class="container-fluid px-4 py-4">
+      <h1 class="h4 mb-1">Valider les inscriptions</h1>
+      <p class="text-muted small mb-4">Les entreprises inscrites ne peuvent télécharger un AO qu'après validation de leur compte</p>
+
+      <!-- Demandes en attente -->
+      <h2 class="h6 mb-3"><i class="bi bi-hourglass-split me-1"></i> Demandes en attente <span class="badge-attente ms-1">2</span></h2>
+      <div class="table-responsive card-lydec mb-5">
+        <table class="table mb-0 align-middle">
+          <thead style="background:var(--primary); color:#fff;">
+            <tr>
+              <th>Entreprise</th>
+              <th>N° RC</th>
+              <th>Interlocuteur</th>
+              <th>Email</th>
+              <th>Date de demande</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-semibold">NOVA CONSTRUCTION SA</td>
+              <td>RC 45892</td>
+              <td>Karim Bennani</td>
+              <td>karim.bennani@exemple.ma</td>
+              <td>20/07/2026</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary-lydec me-1" data-bs-toggle="modal" data-bs-target="#modalDetails">
+                  <i class="bi bi-eye"></i> Détails
+                </button>
+                <button class="btn btn-sm btn-accent me-1" onclick="alert('Inscription de NOVA CONSTRUCTION SA validée. Email envoyé.'); this.closest('tr').style.opacity='0.4';"><i class="bi bi-check-lg"></i> Valider</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="alert('Inscription de NOVA CONSTRUCTION SA refusée. Email envoyé.'); this.closest('tr').style.opacity='0.4';"><i class="bi bi-x-lg"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold">TRAVAUX ATLAS SA</td>
+              <td>RC 61207</td>
+              <td>Salma Idrissi</td>
+              <td>salma.idrissi@atlas.ma</td>
+              <td>21/07/2026</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary-lydec me-1" data-bs-toggle="modal" data-bs-target="#modalDetails">
+                  <i class="bi bi-eye"></i> Détails
+                </button>
+                <button class="btn btn-sm btn-accent me-1" onclick="alert('Inscription de TRAVAUX ATLAS SA validée. Email envoyé.'); this.closest('tr').style.opacity='0.4';"><i class="bi bi-check-lg"></i> Valider</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="alert('Inscription de TRAVAUX ATLAS SA refusée. Email envoyé.'); this.closest('tr').style.opacity='0.4';"><i class="bi bi-x-lg"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Comptes deja valides -->
+      <h2 class="h6 mb-3"><i class="bi bi-check-circle me-1"></i> Comptes déjà validés</h2>
+      <div class="table-responsive card-lydec">
+        <table class="table mb-0 align-middle">
+          <thead style="background:var(--primary); color:#fff;">
+            <tr>
+              <th>Entreprise</th>
+              <th>N° RC</th>
+              <th>Interlocuteur</th>
+              <th>Date de validation</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-semibold">BTP MAROC SARL</td>
+              <td>RC 33012</td>
+              <td>Youssef El Amrani</td>
+              <td>15/07/2026</td>
+              <td><span class="badge-valide">Validé</span></td>
+            </tr>
+            <tr>
+              <td class="fw-semibold">ELEC SERVICES SA</td>
+              <td>RC 27788</td>
+              <td>Nadia Chraibi</td>
+              <td>10/07/2026</td>
+              <td><span class="badge-valide">Validé</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===== MODALE DETAILS INSCRIPTION ===== -->
+<div class="modal fade" id="modalDetails" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:var(--radius);">
+      <div class="modal-header">
+        <h5 class="modal-title">Détails de la demande — NOVA CONSTRUCTION SA</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold small text-uppercase mb-2" style="color:var(--accent);">Entreprise</h6>
+        <div class="row small mb-3">
+          <div class="col-md-6 mb-2"><span class="text-muted">Nom :</span> NOVA CONSTRUCTION SA</div>
+          <div class="col-md-6 mb-2"><span class="text-muted">N° RC :</span> 45892</div>
+          <div class="col-md-6 mb-2"><span class="text-muted">Adresse siège :</span> 12 Rue des Fleurs, Casablanca</div>
+          <div class="col-md-6 mb-2"><span class="text-muted">Téléphone :</span> 05 22 00 00 00</div>
+          <div class="col-md-6 mb-2"><span class="text-muted">Email :</span> contact@exemple.ma</div>
+          <div class="col-md-6 mb-2"><span class="text-muted">Référence client :</span> —</div>
+        </div>
+        <hr>
+        <h6 class="fw-bold small text-uppercase mb-2" style="color:var(--accent);">Interlocuteur</h6>
+        <div class="row small">
+          <div class="col-md-6 mb-2"><span class="text-muted">Nom :</span> Bennani Karim</div>
+          <div class="col-md-6 mb-2"><span class="text-muted">Titre :</span> Responsable commercial</div>
+          <div class="col-md-6 mb-2"><span class="text-muted">Téléphone :</span> 06 61 00 00 00</div>
+          <div class="col-md-6 mb-2"><span class="text-muted">Email :</span> karim.bennani@exemple.ma</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal" onclick="setTimeout(function(){ alert('Inscription refusée. Un email a été envoyé à l\'entreprise.'); }, 300);">Refuser</button>
+        <button type="button" class="btn btn-accent" data-bs-dismiss="modal" onclick="setTimeout(function(){ alert('Inscription validée. Un email avec les identifiants a été envoyé à l\'entreprise.'); }, 300);">Valider l'inscription</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

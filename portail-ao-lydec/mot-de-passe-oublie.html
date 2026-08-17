@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mot de passe oublié — Portail Appels d'Offres SRM-CS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== NAVBAR (identique a index.html) ===== -->
+<nav class="navbar navbar-expand-lg navbar-lydec">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-srm.png" alt="SRM SRM-CS" style="height:80px;">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Appels d'offres</a></li>
+        <li class="nav-item"><a class="nav-link" href="inscription.html">S'inscrire</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== FORMULAIRE MOT DE PASSE OUBLIE ===== -->
+<section class="hero" style="min-height:70vh; display:flex; align-items:center;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-7">
+        <div class="card-lydec p-4 p-md-5">
+
+          <!-- Etape 1 : demande de l'email -->
+          <div id="etapeEmail">
+            <div class="text-center mb-4">
+              <i class="bi bi-key" style="font-size:2rem; color:var(--accent);"></i>
+              <h2 class="h4 mt-2 mb-1">Mot de passe oublié</h2>
+              <p class="text-muted small mb-0">
+                Indiquez l'email associé à votre compte, on vous envoie vos coordonnées d'accès.
+              </p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); document.getElementById('etapeEmail').classList.add('d-none'); document.getElementById('etapeConfirmation').classList.remove('d-none');">
+              <div class="mb-3">
+                <label class="form-label" for="emailRecup">Email professionnel</label>
+                <input type="email" class="form-control" id="emailRecup" placeholder="prenom.nom@entreprise.ma" required>
+              </div>
+              <button type="submit" class="btn btn-accent w-100">Envoyer le lien de récupération</button>
+            </form>
+
+            <p class="text-center small mt-4 mb-0">
+              <a href="index.html" style="color:var(--primary);"><i class="bi bi-arrow-left me-1"></i>Retour à la connexion</a>
+            </p>
+          </div>
+
+          <!-- Etape 2 : confirmation d'envoi (cachee au depart) -->
+          <div id="etapeConfirmation" class="text-center d-none">
+            <i class="bi bi-check-circle" style="font-size:2.5rem; color:var(--accent);"></i>
+            <h2 class="h4 mt-3 mb-2">Email envoyé</h2>
+            <p class="text-muted small">
+              Si un compte existe avec cette adresse, un email contenant vos coordonnées d'accès vient de vous être envoyé.
+              Pensez à vérifier vos spams.
+            </p>
+            <a href="index.html" class="btn btn-outline-primary-lydec mt-2">Retour à la connexion</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-lydec">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 SRM-CS — Espace Appels d'Offres</div>
+    <div class="d-flex gap-4">
+      <a href="#" onclick="event.preventDefault(); alert('Le règlement des marchés SRM-CS est disponible sur demande auprès du service concerné.');">Règlement des marchés</a>
+      <a href="#" onclick="event.preventDefault(); alert('Pour nous contacter : contact@srm-cs.ma');">Contact</a>
+      <a href="#" onclick="event.preventDefault(); alert('Besoin d\'aide ? Contactez le support SRM-CS via la rubrique Contact.');">Aide</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

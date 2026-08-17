@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon espace — Portail Appels d'Offres SRM-CS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== NAVBAR (variante "connecte") ===== -->
+<nav class="navbar navbar-expand-lg navbar-lydec">
+  <div class="container">
+    <a class="brand" href="espace-candidat.html">
+      <img src="assets/logo-srm.png" alt="SRM SRM-CS" style="height:80px;">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link active" href="#ao-disponibles">Appels d'offres</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mes-telechargements">Mes téléchargements</a></li>
+        <li class="nav-item"><a class="nav-link" href="resultats.html">Résultats</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i> NOVA CONSTRUCTION SA
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="index.html">Déconnexion</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== EN-TETE ===== -->
+<section class="hero py-4">
+  <div class="container">
+    <h1 class="h3 mb-1">Bienvenue, NOVA CONSTRUCTION SA</h1>
+    <p class="mb-0">Consultez les appels d'offres disponibles et gérez vos téléchargements</p>
+  </div>
+</section>
+
+<!-- ===== RECHERCHE / FILTRES ===== -->
+<section class="container pt-4">
+  <div class="card-lydec p-3 p-md-4">
+    <form class="row g-3 align-items-end" onsubmit="event.preventDefault(); alert('Filtre appliqué.');">
+      <div class="col-md-4">
+        <label class="form-label" for="filtreObjet">Rechercher un appel d'offres</label>
+        <input type="text" class="form-control" id="filtreObjet" placeholder="N° AO ou mot-clé de l'objet">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="filtreType">Type de prestation</label>
+        <select class="form-select" id="filtreType">
+          <option selected>Toutes</option>
+          <option>Travaux</option>
+          <option>Fournitures</option>
+          <option>Services</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="filtreDate">Date limite avant le</label>
+        <input type="date" class="form-control" id="filtreDate">
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-accent w-100"><i class="bi bi-search me-1"></i>Filtrer</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== APPELS D'OFFRES DISPONIBLES ===== -->
+<section class="container py-5" id="ao-disponibles">
+  <h2 class="h4 mb-3">Appels d'offres disponibles</h2>
+
+  <div class="table-responsive card-lydec">
+    <table class="table table-ao mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>N° AO</th>
+          <th>Objet</th>
+          <th>Type</th>
+          <th>Date limite de dépôt</th>
+          <th>Montant caution</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-semibold">AO-2026-014</td>
+          <td>Travaux de réhabilitation réseau assainissement</td>
+          <td>Travaux</td>
+          <td>05/08/2026</td>
+          <td>15 000,00 DH</td>
+          <td>
+            <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#modalTelecharger" data-ao="AO-2026-014">
+              <i class="bi bi-download me-1"></i>Télécharger
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="fw-semibold">AO-2026-013</td>
+          <td>Fourniture de compteurs électriques</td>
+          <td>Fournitures</td>
+          <td>28/07/2026</td>
+          <td>8 000,00 DH</td>
+          <td>
+            <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#modalTelecharger" data-ao="AO-2026-013">
+              <i class="bi bi-download me-1"></i>Télécharger
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="fw-semibold">AO-2026-011</td>
+          <td>Prestation d'entretien des espaces verts</td>
+          <td>Services</td>
+          <td>02/08/2026</td>
+          <td>5 000,00 DH</td>
+          <td>
+            <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#modalTelecharger" data-ao="AO-2026-011">
+              <i class="bi bi-download me-1"></i>Télécharger
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== MES TELECHARGEMENTS (liste de retrait) ===== -->
+<section class="container pb-5" id="mes-telechargements">
+  <h2 class="h4 mb-3">Mes téléchargements</h2>
+  <p class="text-muted small mb-3">
+    Vous êtes automatiquement notifié par email en cas de report ou de modification d'un dossier téléchargé.
+  </p>
+
+  <div class="table-responsive card-lydec">
+    <table class="table mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>N° AO</th>
+          <th>Objet</th>
+          <th>Date de téléchargement</th>
+          <th>Statut de l'AO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-semibold">AO-2026-009</td>
+          <td>Réfection de chaussée secteur Aïn Sebaâ</td>
+          <td>15/07/2026 — 10:24</td>
+          <td><span class="badge-statut-ouvert">Ouvert</span></td>
+        </tr>
+        <tr>
+          <td class="fw-semibold">AO-2026-006</td>
+          <td>Fourniture de matériel informatique</td>
+          <td>02/07/2026 — 09:12</td>
+          <td><span class="badge bg-secondary-subtle text-secondary-emphasis">Clôturé</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== MODALE DE CONFIRMATION TELECHARGEMENT ===== -->
+<div class="modal fade" id="modalTelecharger" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:var(--radius);">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirmer le téléchargement</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">
+          Ce téléchargement sera enregistré et associé à votre entreprise.
+          Vous serez notifié automatiquement en cas de modification de ce dossier.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-primary-lydec" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-accent" data-bs-dismiss="modal" onclick="setTimeout(function(){ alert('Téléchargement enregistré. Vous serez notifié par email en cas de modification de ce dossier.'); }, 300);">Confirmer et télécharger</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-lydec">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 SRM-CS — Espace Appels d'Offres</div>
+    <div class="d-flex gap-4">
+      <a href="#" onclick="event.preventDefault(); alert('Le règlement des marchés SRM-CS est disponible sur demande auprès du service concerné.');">Règlement des marchés</a>
+      <a href="#" onclick="event.preventDefault(); alert('Pour nous contacter : contact@srm-cs.ma');">Contact</a>
+      <a href="#" onclick="event.preventDefault(); alert('Besoin d\'aide ? Contactez le support SRM-CS via la rubrique Contact.');">Aide</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
